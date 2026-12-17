@@ -21,7 +21,7 @@
     encrypted: "{{ item.encrypted | default('no') }}"
   with_items: "{{ mysql_users }}"
   become: true
-  no_log: "{{ not item.encrypted | default('yes') }}"
+  no_log: true
   tags: [mysql_users]
 
 - name: Ensure MySQL Admin users are present.
@@ -42,7 +42,7 @@
         encrypted: "{{ item[0].encrypted | default('no') }}"
         state: present
       become: true
-      no_log: "{{ not item.0.encrypted | default('yes') }}"
+      no_log: true
       with_nested:
         - "{{ mysql_adminusers }}"
         - "{{ db_allowed_adminips }}"
@@ -57,7 +57,7 @@
         encrypted: "{{ item[0].encrypted | default('no') }}"
         state: absent
       become: true
-      no_log: "{{ not item.0.encrypted | default('yes') }}"
+      no_log: true
       with_nested:
         - "{{ mysql_adminusers }}"
         - "{{ mysql_disallowed_ips }}"
@@ -77,7 +77,7 @@
     append_privs: true
     state: present
   become: true
-  no_log: "{{ not item.0.encrypted | default('yes') }}"
+  no_log: true
   when: mysql_other_users is defined
   with_subelements:
     - "{{ mysql_other_users }}"
